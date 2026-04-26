@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Locus</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 300px;
+      background: #faf9f7;
+      color: #1c1917;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e2ddd8;
+      background: #ffffff;
+    }
+    .logo-text {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1c1917;
+      font-family: Georgia, serif;
+      letter-spacing: 0.04em;
+    }
+    .tagline {
+      font-size: 11px;
+      color: #a8a29e;
+      margin-left: auto;
+    }
+    .body { padding: 16px; }
+    .section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #78716c;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .status-block {
+      background: #ffffff;
+      border: 1px solid #e2ddd8;
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 16px;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 12px;
+    }
+    .status-row:last-child { margin-bottom: 0; }
+    .status-label { color: #78716c; }
+    .status-val { font-weight: 500; color: #1c1917; }
+    .dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+    .dot-blue { background: #2563eb; }
+    .dot-grey { background: #d6d3d1; }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 11px;
+      color: #78716c;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 500;
+    }
+    .field input {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #d6d3d1;
+      border-radius: 6px;
+      padding: 8px 10px;
+      color: #1c1917;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .field input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+    }
+    .field input::placeholder { color: #c4bfbb; }
+    .field .hint {
+      font-size: 11px;
+      color: #a8a29e;
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+    .field .hint a { color: #2563eb; text-decoration: none; }
+    button.save {
+      width: 100%;
+      background: #1c1917;
+      color: #faf9f7;
+      border: none;
+      border-radius: 6px;
+      padding: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button.save:hover { background: #292524; }
+    .saved-msg {
+      text-align: center;
+      color: #2563eb;
+      font-size: 12px;
+      margin-top: 8px;
+      display: none;
+    }
+    .divider { border: none; border-top: 1px solid #e2ddd8; margin: 16px 0; }
+    .about-text {
+      font-size: 12px;
+      color: #78716c;
+      line-height: 1.6;
+    }
+    .footer {
+      padding: 10px 16px;
+      border-top: 1px solid #e2ddd8;
+      background: #ffffff;
+      text-align: center;
+      font-size: 11px;
+      color: #c4bfbb;
+    }
+    .footer a { color: #2563eb; text-decoration: none; }
+  </style>
+</head>
+<body>
+<div class="header">
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+    <circle cx="11" cy="11" r="10" stroke="#1c1917" stroke-width="1.5"/>
+    <circle cx="11" cy="11" r="5.5" stroke="#1c1917" stroke-width="1" opacity="0.35"/>
+    <circle cx="11" cy="11" r="2" fill="#1c1917"/>
+    <line x1="11" y1="1" x2="11" y2="4.5" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="11" y1="17.5" x2="11" y2="21" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="1" y1="11" x2="4.5" y2="11" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="17.5" y1="11" x2="21" y2="11" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+  <span class="logo-text">Locus</span>
+  <span class="tagline">biosecurity screening</span>
+</div>
+
+<div class="body">
+  <div class="status-block">
+    <div class="status-row">
+      <span class="status-label">ORCID API</span>
+      <span class="status-val"><span class="dot dot-blue"></span>Ready</span>
+    </div>
+    <div class="status-row">
+      <span class="status-label">NCBI / PubMed</span>
+      <span class="status-val"><span class="dot dot-blue"></span>Ready</span>
+    </div>
+    <div class="status-row">
+      <span class="status-label">Gemini AI</span>
+      <span class="status-val" id="gemini-status"><span class="dot dot-grey"></span>Not configured</span>
+    </div>
+  </div>
+
+  <div class="section-title">API Keys</div>
+
+  <div class="field">
+    <label>Gemini API Key (optional)</label>
+    <input type="password" id="gemini-key" placeholder="AIza..." autocomplete="off"/>
+    <div class="hint">
+      Enables AI summaries. Free at
+      <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>NCBI API Key (optional)</label>
+    <input type="password" id="ncbi-key" placeholder="Increases rate limits" autocomplete="off"/>
+    <div class="hint">
+      Free at <a href="https://www.ncbi.nlm.nih.gov/account" target="_blank">ncbi.nlm.nih.gov/account</a>
+    </div>
+  </div>
+
+  <button class="save" id="save-btn">Save settings</button>
+  <div class="saved-msg" id="saved-msg">✓ Saved</div>
+
+  <hr class="divider"/>
+
+  <div class="section-title">About</div>
+  <p class="about-text">
+    Locus maps ORCID publication profiles to organism TAXIDs, cross-references collaborator networks, and scores the plausibility of DNA synthesis orders against documented researcher experience.
+  </p>
+</div>
+
+<div class="footer">
+  <a href="https://orcid.org" target="_blank">ORCID</a> ·
+  <a href="https://ncbi.nlm.nih.gov" target="_blank">NCBI</a> ·
+  AIxBio Hackathon 2026
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

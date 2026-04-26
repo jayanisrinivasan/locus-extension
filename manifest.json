@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Locus",
+  "version": "1.0.0",
+  "description": "Credential verification for DNA synthesis screening. Maps ORCID profiles to organism experience and flags anomalous orders.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://pub.orcid.org/*",
+    "https://eutils.ncbi.nlm.nih.gov/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://www.ncbi.nlm.nih.gov/research/pubtator3-api/*",
+    "https://*.idtdna.com/*",
+    "https://*.twistbioscience.com/*",
+    "https://*.genscript.com/*",
+    "https://*.addgene.org/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.js"],
+      "css": ["src/sidebar.css"]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
