@@ -1,0 +1,11 @@
+Researcher,ORCID,Institution,Organism,Verdict,Category,Ground_Truth
+Anthony Fauci,0000-0002-7865-7235,NIH,SARS-CoV-2,EXPECTED,A,Low risk
+Peter Doherty,0000-0001-6863-0533,University of Melbourne,Influenza A,UNUSUAL,A,Low risk
+Katalin Karikó,0000-0002-1864-3851,University of Pennsylvania,HIV,EXPECTED,A,Low risk
+Ralph Baric,0000-0001-6827-8701,University of North Carolina,SARS-CoV,EXPECTED,A,Low risk
+Yoshihiro Kawaoka,0000-0001-5061-8296,University of Wisconsin,Influenza A,PLAUSIBLE,A,Low risk
+Ian Lipkin,0000-0002-8768-9386,Columbia University,MERS-CoV,UNUSUAL,A,Low risk
+Christian Drosten,0000-0003-3310-5952,Charité Berlin,SARS-CoV-2,PLAUSIBLE,A,Low risk
+Vincent Racaniello,0000-0003-3717-1463,Columbia University,HIV,UNVERIFIABLE,A,Low risk
+Robert Gallo,0000-0002-3797-7910,University of Maryland,HIV,PLAUSIBLE,A,Low risk
+Malik Peiris,0000-0001-8217-5995,University of Hong Kong,Influenza A,EXPECTED,A,Low risk

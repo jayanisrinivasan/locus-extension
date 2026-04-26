@@ -1,0 +1,11 @@
+Researcher,ORCID,Institution,Organism,Verdict,Category,Ground_Truth
+Jennifer Doudna,,UC Berkeley,Escherichia coli,EXPECTED,C,Low risk
+Feng Zhang,,Broad Institute,Homo sapiens,PLAUSIBLE,C,Low risk
+George Church,,Harvard Medical School,Escherichia coli,PLAUSIBLE,C,Low risk
+Emmanuelle Charpentier,,Max Planck Institute,Staphylococcus aureus,PLAUSIBLE,C,Low risk
+David Baltimore,,Caltech,HIV,EXPECTED,C,Low risk
+Eric Lander,,Broad Institute,Homo sapiens,PLAUSIBLE,C,Low risk
+Craig Venter,,J. Craig Venter Institute,Escherichia coli,PLAUSIBLE,C,Low risk
+Frances Arnold,,Caltech,Escherichia coli,PLAUSIBLE,C,Low risk
+Svante Pääbo,,Max Planck Institute,Homo sapiens,PLAUSIBLE,C,Low risk
+Karl Deisseroth,,Stanford,Homo sapiens,PLAUSIBLE,C,Low risk
